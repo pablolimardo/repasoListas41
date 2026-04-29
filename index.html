@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Represas · Algoritmos y Programación · 4° 1°</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#f2f6f3;--bg2:#e6ede8;--card:#fff;
+  --gr:#166534;--gr2:#14532d;--gr3:#dcfce7;--gr4:#f0fdf4;
+  --dk:#0f2318;--muted:#5a7a62;--border:#c6dbc9;--txt:#0f2318;
+  --am:#b45309;--am2:#78350f;--am3:#fef3c7;--am4:#fffbeb;
+  --bl:#1d4ed8;--bl2:#1e40af;--bl3:#dbeafe;--bl4:#eff6ff;
+  --re:#b91c1c;--re3:#fee2e2;
+  --mono:"IBM Plex Mono",monospace;--sans:"Plus Jakarta Sans",sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#0a140d;--bg2:#0f1c12;--card:#0c1810;
+  --gr:#22d3a0;--gr2:#16a87e;--gr3:#062414;--gr4:#041008;
+  --dk:#e8f5ec;--muted:#4a6450;--border:#1a3020;--txt:#d0e8d4;
+  --am:#f0a030;--am2:#d4820a;--am3:#2a1a06;--am4:#1c1208;
+  --bl:#60a5fa;--bl2:#3b82f6;--bl3:#1e3a5f;--bl4:#0f1f40;
+  --re:#fca5a5;--re3:#1f0a0a;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);background:var(--bg);color:var(--txt);font-size:16px;line-height:1.7;overflow-x:hidden;}
+.topbar{position:sticky;top:0;z-index:300;background:var(--card);border-bottom:2px solid var(--border);display:flex;justify-content:space-between;align-items:center;padding:8px 16px;gap:8px;}
+.tb-brand{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tb-brand b{color:var(--dk);}
+.tb-acts{display:flex;gap:6px;flex-shrink:0;}
+.tbtn{background:var(--bg2);border:1.5px solid var(--border);color:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:5px 11px;border-radius:20px;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.tbtn:hover{border-color:var(--gr);color:var(--gr);}
+.hero{background:var(--dk);padding:44px 16px 36px;}
+.hero-in{max-width:920px;margin:0 auto;}
+.hero-eye{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.eye-dot{width:6px;height:6px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);animation:pulse 2s ease infinite;flex-shrink:0;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-size:clamp(22px,5vw,40px);font-weight:800;color:#fff;line-height:1.05;margin-bottom:10px;}
+.h-gr{color:#86efac;}
+.hero-desc{color:rgba(255,255,255,.5);font-size:14px;max-width:580px;margin-bottom:20px;}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;}
+.badge{font-family:var(--mono);font-size:11px;padding:4px 12px;border-radius:12px;}
+.badge-gr{background:rgba(134,239,172,.15);border:1px solid rgba(134,239,172,.35);color:#86efac;}
+.badge-am{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.3);color:#fbbf24;}
+nav{background:var(--card);border-bottom:2px solid var(--border);position:sticky;top:45px;z-index:90;}
+.nav-in{max-width:920px;margin:0 auto;display:flex;overflow-x:auto;padding:0 12px;}
+.nav-in::-webkit-scrollbar{height:0;}
+.nb{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);padding:10px 12px;border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s;}
+.nb:hover,.nb.on{color:var(--gr);border-bottom-color:var(--gr);}
+main{max-width:920px;margin:0 auto;padding:32px 16px 80px;}
+section{margin-bottom:60px;}
+.hora-hdr{border-radius:10px;padding:16px 22px;margin-bottom:22px;display:flex;align-items:center;gap:14px;}
+.hh1{background:var(--gr);}
+.hh2{background:var(--am2);}
+.hh3{background:#1e3a5f;}
+.hora-ico{font-size:26px;}
+.hora-tit{font-size:18px;font-weight:800;color:#fff;}
+.hora-sub{font-size:13px;color:rgba(255,255,255,.65);font-family:var(--mono);}
+.card{background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:20px 22px;margin-bottom:14px;}
+.card-bl{border-left:4px solid var(--gr);}
+.code{background:#f0f4f1;color:#1a2e22;border-radius:8px;padding:14px 16px;font-family:var(--mono);font-size:13px;line-height:1.95;overflow-x:auto;border:1.5px solid var(--border);white-space:pre;margin:10px 0;}
+[data-theme="dark"] .code{background:#051208;color:#a7f3d0;}
+.cm{color:#5a8a68;font-style:italic;}
+.kw{color:#14532d;font-weight:700;}
+.st{color:#a14f00;}
+.nm{color:#1d4ed8;}
+.fn{color:#6d28d9;}
+.blank{display:inline-block;min-width:40px;border-bottom:2px solid var(--gr);color:var(--gr);font-weight:700;text-align:center;cursor:pointer;transition:background .15s;border-radius:2px;padding:0 4px;}
+.blank:hover{background:var(--gr3);}
+.blank.filled{color:var(--dk);border-bottom-color:var(--border);font-weight:400;}
+.blank.correct{border-bottom-color:var(--gr);color:var(--gr2);background:var(--gr3);}
+.blank.wrong{border-bottom-color:var(--re);color:var(--re);background:var(--re3);}
+[data-theme="dark"] .kw{color:#86efac;}
+[data-theme="dark"] .nm{color:#93c5fd;}
+[data-theme="dark"] .fn{color:#c4b5fd;}
+[data-theme="dark"] .st{color:#fcd34d;}
+[data-theme="dark"] .cm{color:#4a7a5a;}
+.nota{background:var(--am4);border-left:4px solid var(--am);border-radius:0 8px 8px 0;padding:11px 15px;margin:14px 0;font-size:14px;line-height:1.6;}
+.nota b{color:var(--am2);}
+.tip{background:var(--gr4);border-left:4px solid var(--gr2);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;font-size:13px;color:var(--gr2);line-height:1.6;}
+.trap{background:var(--bl4);border-left:4px solid var(--bl2);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;font-size:13px;color:var(--bl2);line-height:1.6;}
+.consigna-box{background:var(--bg2);border:2px solid var(--border);border-radius:10px;padding:18px 20px;margin:14px 0;}
+.consigna-box .cn-num{font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gr2);margin-bottom:6px;font-weight:700;}
+.consigna-box p{font-size:15px;line-height:1.7;}
+.consigna-box .cn-plus{font-size:12px;color:var(--am2);font-family:var(--mono);margin-top:6px;}
+.check-row{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:15px;}
+.check-row:last-child{border-bottom:none;}
+.check-row input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--gr);cursor:pointer;flex-shrink:0;}
+.reveal-btn{background:var(--bg2);border:1.5px solid var(--border);color:var(--muted);font-family:var(--sans);font-size:13px;font-weight:600;padding:7px 14px;border-radius:7px;cursor:pointer;margin-top:8px;transition:all .2s;}
+.reveal-btn:hover{border-color:var(--gr);color:var(--gr);}
+.sol{display:none;margin-top:10px;background:var(--gr4);border:1.5px solid var(--gr3);border-radius:8px;padding:12px 15px;font-family:var(--mono);font-size:13px;color:var(--gr2);white-space:pre-wrap;line-height:1.8;}
+.sol.show{display:block;}
+.verify-btn{background:var(--gr);color:#fff;border:none;font-family:var(--sans);font-size:13px;font-weight:700;padding:8px 18px;border-radius:7px;cursor:pointer;margin-top:10px;transition:background .2s;}
+.verify-btn:hover{background:var(--gr2);}
+.fb{display:none;margin-top:8px;padding:9px 13px;border-radius:7px;font-size:13px;white-space:pre-wrap;line-height:1.6;}
+.fb.show{display:block;}
+.fb-ok{background:var(--gr4);color:var(--gr2);border:1.5px solid var(--gr3);}
+.fb-mal{background:var(--re3);color:var(--re);border:1.5px solid #fca5a5;}
+.aviso{background:var(--card);border:2px solid var(--gr);border-radius:12px;padding:22px 24px;display:flex;gap:16px;align-items:flex-start;margin-top:8px;}
+.aviso-ico{font-size:34px;flex-shrink:0;}
+.aviso h3{font-size:16px;font-weight:700;margin-bottom:6px;}
+.aviso p{font-size:14px;color:var(--muted);line-height:1.6;}
+footer{text-align:center;padding:24px;border-top:1.5px solid var(--border);color:var(--muted);font-family:var(--mono);font-size:11px;background:var(--bg2);}
+footer b{color:var(--dk);}
+@media(max-width:640px){h1{font-size:22px;}main{padding:22px 13px 60px;}nav{top:44px;}.nb{font-size:9px;padding:9px 8px;}.code{font-size:11px;}}
+@media(min-width:641px){.hero{padding:48px 24px 38px;}main{padding:36px 24px 90px;}}
+@media print{
+  @page{margin:1.5cm;}*{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body{background:#fff!important;font-size:10pt;}
+  .topbar,nav,.tbtn,.reveal-btn,.verify-btn{display:none!important;}
+  .hero{background:#0f2318!important;padding:10pt 0 6pt!important;}
+  h1{color:#fff!important;font-size:16pt;}.h-gr{color:#fff!important;}
+  .hero-desc,.hero-eye,.hero-meta{display:none!important;}
+  section{break-inside:avoid;}
+  .hora-hdr{background:#333!important;}
+  .sol{display:block!important;}
+}
+
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="tb-brand">Esc. Industrial N&deg;9 &middot; <b>Algoritmos y Programaci&oacute;n &middot; 4&deg; 1&deg; &middot; 2026</b></div>
+  <div class="tb-acts">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">&#9790; Oscuro</button>
+    <button class="tbtn" onclick="window.print()">&#128424; Imprimir</button>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="hero-eye"><span class="eye-dot"></span>Algoritmos y Programaci&oacute;n &middot; 4&deg; 1&deg; &middot; Listas &mdash; Proyecto Represa</div>
+    <h1>Sistema de <span class="h-gr">Monitoreo</span> de Represas</h1>
+    <p class="hero-desc">Consolidamos listas y avanzamos hacia dos listas en paralelo. Tres misiones, un proyecto.</p>
+    <div class="hero-meta">
+      <span class="badge badge-gr">for + range(len())</span>
+      <span class="badge badge-gr">enumerate</span>
+      <span class="badge badge-gr">acumuladores</span>
+      <span class="badge badge-gr">m&aacute;ximo manual</span>
+      <span class="badge badge-gr">dos listas paralelas</span>
+      <span class="badge badge-am">3 horas c&aacute;tedra</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-in">
+    <button class="nb on" data-sec="h1" onclick="ir('h1')">Hora 1</button>
+    <button class="nb" data-sec="h2" onclick="ir('h2')">Hora 2</button>
+    <button class="nb" data-sec="h3" onclick="ir('h3')">Hora 3</button>
+    <button class="nb" data-sec="aviso" onclick="ir('aviso')">&#128075; Termin&eacute;</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ══════════════════ HORA 1 ══════════════════ -->
+<section id="h1">
+  <div class="hora-hdr hh1">
+    <div class="hora-ico">&#128203;</div>
+    <div>
+      <div class="hora-tit">Hora 1 &mdash; Repaso en pizarr&oacute;n</div>
+      <div class="hora-sub">Reconstruimos el c&oacute;digo del proyecto entre todos</div>
+    </div>
+  </div>
+
+  <div class="card card-bl">
+    <p style="font-size:15px;line-height:1.7;">
+      El c&oacute;digo de abajo tiene espacios en blanco.
+      <strong>Complet&aacute; cada uno sin mirar los apuntes</strong>.
+      Cuando termines, presion&aacute; <em>Verificar</em> para ver c&oacute;mo te fue.
+    </p>
+  </div>
+
+  <div class="code" id="codeH1">niveles = [<span class="nm">42.3</span>, <span class="nm">50.1</span>, <span class="nm">45.8</span>, <span class="nm">47.5</span>, <span class="nm">38.2</span>]
+LIMITE  = <span class="nm">48.0</span>
+
+total   = <span class="blank" id="b0" onclick="editBlank(this)" title="valor inicial del acumulador">___</span>
+alarmas = <span class="blank" id="b1" onclick="editBlank(this)" title="valor inicial del contador">___</span>
+maximo  = niveles[<span class="blank" id="b2" onclick="editBlank(this)" title="indice del primer elemento">___</span>]
+pos_max = <span class="blank" id="b3" onclick="editBlank(this)" title="posicion inicial">___</span>
+
+<span class="kw">for</span> i, nivel <span class="kw">in</span> <span class="fn">enumerate</span>(niveles):
+    total += <span class="blank" id="b4" onclick="editBlank(this)" title="que sumamos al total?">___</span>
+    <span class="kw">if</span> nivel > <span class="blank" id="b5" onclick="editBlank(this)" title="contra que comparamos?">___</span>:
+        alarmas += <span class="blank" id="b6" onclick="editBlank(this)" title="cuanto suma el contador?">___</span>
+        <span class="fn">print</span>(<span class="st">f"Alarma d&iacute;a </span>{i+<span class="nm">1</span>}<span class="st">: </span>{<span class="blank" id="b7" onclick="editBlank(this)" title="que variable imprimimos?">___</span>}<span class="st"> m"</span>)
+
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">len</span>(niveles)):
+    <span class="kw">if</span> niveles[i] <span class="blank" id="b8" onclick="editBlank(this)" title="operador de comparacion">___</span> maximo:
+        maximo  = niveles[<span class="blank" id="b9" onclick="editBlank(this)" title="indice actual">___</span>]
+        pos_max = <span class="blank" id="b10" onclick="editBlank(this)" title="variable del indice">___</span>
+
+promedio = total / <span class="fn">len</span>(<span class="blank" id="b11" onclick="editBlank(this)" title="de que lista?">___</span>)
+<span class="fn">print</span>(<span class="st">f"Promedio: </span>{<span class="nm">promedio</span>}<span class="st"> m"</span>)
+<span class="fn">print</span>(<span class="st">f"M&aacute;ximo:   </span>{<span class="nm">maximo</span>}<span class="st"> m &mdash; d&iacute;a </span>{pos_max + <span class="nm">1</span>}<span class="st">"</span>)
+<span class="fn">print</span>(<span class="st">f"Alarmas:  </span>{<span class="nm">alarmas</span>}<span class="st">"</span>)</div>
+
+  <button class="verify-btn" onclick="verificarH1()">&#10003; Verificar blancos</button>
+  <div class="fb" id="fb_h1"></div>
+
+  <div class="trap" style="margin-top:16px;">
+    <strong>&#129310; Pregunta trampa:</strong>
+    En la lista hay dos valores iguales al m&aacute;ximo (o podr&iacute;a haberlos).
+    &iquest;El programa se queda con el primero o el segundo? &iquest;Por qu&eacute;?
+    <button class="reveal-btn" onclick="revelar('sol_trampa')" style="display:block;margin-top:8px;">Ver respuesta</button>
+    <div class="sol" id="sol_trampa">Se queda con el PRIMERO.
+La condicion es > (estrictamente mayor).
+Si el segundo es igual al maximo actual, la condicion es False
+y no actualiza pos_max.
+Eso es una decision de diseno, no un error.</div>
+  </div>
+</section>
+
+<!-- ══════════════════ HORA 2 ══════════════════ -->
+<section id="h2">
+  <div class="hora-hdr hh2">
+    <div class="hora-ico">&#128200;</div>
+    <div>
+      <div class="hora-tit">Hora 2 &mdash; Pr&aacute;ctica individual</div>
+      <div class="hora-sub">Caudales de la represa &mdash; 4 consignas escalonadas</div>
+    </div>
+  </div>
+
+  <div class="card card-bl">
+    <p style="font-size:15px;margin-bottom:10px;">La represa registr&oacute; el caudal de agua (m&sup3;/hora) durante 6 horas:</p>
+    <div class="code" style="margin:0;">caudales = [<span class="nm">35.0</span>, <span class="nm">28.5</span>, <span class="nm">41.2</span>, <span class="nm">38.7</span>, <span class="nm">41.2</span>, <span class="nm">29.0</span>]</div>
+    <p style="font-size:13px;color:var(--muted);margin-top:8px;">Copi&aacute; esta lista en tu programa. Las 4 consignas usan la misma lista.</p>
+  </div>
+
+  <div class="consigna-box">
+    <div class="cn-num">&#9312; Consigna 1 &mdash; M&iacute;nima</div>
+    <p>Calcul&aacute; e imprim&iacute; el <strong>caudal total del d&iacute;a</strong> y el <strong>promedio por hora</strong>.<br>Us&aacute; un acumulador. No uses <code>sum()</code>.</p>
+  </div>
+
+  <div class="consigna-box">
+    <div class="cn-num">&#9313; Consigna 2</div>
+    <p>Encontr&aacute; el <strong>caudal m&aacute;ximo</strong> y en <strong>qu&eacute; hora ocurri&oacute;</strong>.<br>Us&aacute; el algoritmo del m&aacute;ximo manual. No uses <code>max()</code>.</p>
+    <div class="cn-plus">&#9888; Ojo con la hora: pos_max es el &iacute;ndice, la hora es pos_max + 1.</div>
+  </div>
+
+  <div class="consigna-box">
+    <div class="cn-num">&#9314; Consigna 3</div>
+    <p>Encontr&aacute; el <strong>caudal m&iacute;nimo</strong> y en qu&eacute; hora ocurri&oacute;.<br>
+    La l&oacute;gica es id&eacute;ntica al m&aacute;ximo, pero con la condici&oacute;n invertida.</p>
+  </div>
+
+  <div class="consigna-box" style="border-color:var(--am);">
+    <div class="cn-num" style="color:var(--am2);">&#9315; Consigna 4 &mdash; Desaf&iacute;o</div>
+    <p>
+      Calcul&aacute; el promedio primero.<br>
+      Despu&eacute;s, us&aacute; <strong>un segundo for</strong> para contar cu&aacute;ntas horas superaron ese promedio.<br>
+      Imprim&iacute; tambi&eacute;n qu&eacute; horas fueron (el n&uacute;mero de hora y el valor).
+    </p>
+    <div class="cn-plus">&#128161; El promedio lo calculaste en la Consigna 1. Us&aacute; esa misma variable.</div>
+  </div>
+
+  <div class="nota" style="margin-top:4px;">
+    <b>Regla:</b> No uses <code>sum()</code>, <code>max()</code> ni <code>min()</code>. Todo con acumuladores y comparaciones manuales.
+  </div>
+
+  <button class="reveal-btn" onclick="revelar('sol_h2')">Ver soluci&oacute;n completa</button>
+  <div class="sol" id="sol_h2">caudales = [35.0, 28.5, 41.2, 38.7, 41.2, 29.0]
+
+# Consigna 1
+total = 0
+for c in caudales:
+    total += c
+promedio = total / len(caudales)
+print(f"Total  : {total} m3")
+print(f"Promedio: {promedio:.2f} m3/hora")
+
+# Consigna 2
+maximo  = caudales[0]
+pos_max = 0
+for i in range(len(caudales)):
+    if caudales[i] > maximo:
+        maximo  = caudales[i]
+        pos_max = i
+print(f"Maximo : {maximo} m3 — hora {pos_max + 1}")
+
+# Consigna 3
+minimo  = caudales[0]
+pos_min = 0
+for i in range(len(caudales)):
+    if caudales[i] < minimo:
+        minimo  = caudales[i]
+        pos_min = i
+print(f"Minimo : {minimo} m3 — hora {pos_min + 1}")
+
+# Consigna 4
+print(f"\nHoras que superaron el promedio ({promedio:.2f}):")
+contador = 0
+for i in range(len(caudales)):
+    if caudales[i] > promedio:
+        contador += 1
+        print(f"  Hora {i+1}: {caudales[i]} m3")
+print(f"Total de horas sobre el promedio: {contador}")</div>
+</section>
+
+<!-- ══════════════════ HORA 3 ══════════════════ -->
+<section id="h3">
+  <div class="hora-hdr hh3">
+    <div class="hora-ico">&#128279;</div>
+    <div>
+      <div class="hora-tit">Hora 3 &mdash; Dos listas en paralelo</div>
+      <div class="hora-sub">Un solo for accede a dos listas al mismo tiempo</div>
+    </div>
+  </div>
+
+  <div class="card card-bl">
+    <p style="font-size:15px;line-height:1.7;">
+      La represa tiene <strong>dos sensores de nivel</strong>, uno por orilla.
+      El mismo <code>for</code> puede leer ambas listas a la vez usando el <strong>&iacute;ndice <code>i</code></strong>
+      como llave para acceder a los dos datos del mismo d&iacute;a.
+    </p>
+  </div>
+
+  <div class="code"><span class="cm"># Dos sensores — un sensor por orilla</span>
+orilla_norte = [<span class="nm">42.3</span>, <span class="nm">45.1</span>, <span class="nm">50.5</span>, <span class="nm">46.8</span>, <span class="nm">51.0</span>]
+orilla_sur   = [<span class="nm">41.8</span>, <span class="nm">44.9</span>, <span class="nm">49.2</span>, <span class="nm">47.1</span>, <span class="nm">50.3</span>]
+LIMITE       = <span class="nm">48.0</span>
+
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">len</span>(orilla_norte)):
+    norte = orilla_norte[i]   <span class="cm"># mismo indice i en las dos listas</span>
+    sur   = orilla_sur[i]
+    dif   = <span class="fn">abs</span>(norte - sur)
+    <span class="fn">print</span>(<span class="st">f"D&iacute;a </span>{i+<span class="nm">1</span>}<span class="st">: Norte=</span>{norte}<span class="st">  Sur=</span>{sur}<span class="st">  Diferencia=</span>{dif:<span class="nm">.1f</span>}<span class="st">"</span>)
+    <span class="kw">if</span> norte > LIMITE <span class="kw">or</span> sur > LIMITE:
+        <span class="fn">print</span>(<span class="st">f"  &#9888; Alarma en d&iacute;a </span>{i+<span class="nm">1</span>}<span class="st">"</span>)</div>
+
+  <div class="tip">
+    &#128161; <strong>La clave:</strong> el &iacute;ndice <code>i</code> es la misma variable para las dos listas.
+    <code>orilla_norte[i]</code> y <code>orilla_sur[i]</code> son los datos del <em>mismo d&iacute;a</em>.
+  </div>
+
+  <div class="consigna-box" style="margin-top:20px;">
+    <div class="cn-num">&#128170; Actividad de cierre</div>
+    <p>
+      Agreg&aacute; al programa anterior un <strong>contador</strong> que cuente
+      cu&aacute;ntos d&iacute;as la orilla norte estuvo <strong>m&aacute;s alta</strong> que la orilla sur.<br>
+      Al final imprim&iacute; el resultado.<br><br>
+      Son aproximadamente 4 l&iacute;neas extra: un acumulador antes del for y un <code>if</code> adentro.
+    </p>
+  </div>
+
+  <button class="reveal-btn" onclick="revelar('sol_h3')">Ver soluci&oacute;n</button>
+  <div class="sol" id="sol_h3">orilla_norte = [42.3, 45.1, 50.5, 46.8, 51.0]
+orilla_sur   = [41.8, 44.9, 49.2, 47.1, 50.3]
+LIMITE       = 48.0
+norte_mas_alta = 0             # acumulador — antes del for
+
+for i in range(len(orilla_norte)):
+    norte = orilla_norte[i]
+    sur   = orilla_sur[i]
+    dif   = abs(norte - sur)
+    print(f"Dia {i+1}: Norte={norte}  Sur={sur}  Dif={dif:.1f}")
+    if norte > LIMITE or sur > LIMITE:
+        print(f"  Alarma en dia {i+1}")
+    if norte > sur:            # comparacion entre los dos sensores
+        norte_mas_alta += 1   # el if va DENTRO del for
+
+print(f"\nDias en que Norte estuvo mas alta: {norte_mas_alta}")</div>
+
+  <div class="nota" style="margin-top:16px;">
+    <b>&#128073; Para la pr&oacute;xima clase:</b>
+    &iquest;Qu&eacute; pasa si en vez de atender el &uacute;ltimo dato que lleg&oacute;,
+    necesito procesar el <em>primero</em> que lleg&oacute;?
+    Eso se llama <strong>Cola (Queue)</strong> y lo vemos la pr&oacute;xima.
+  </div>
+</section>
+
+<!-- ══════════════════ AVISO ══════════════════ -->
+<section id="aviso">
+  <div class="aviso">
+    <div class="aviso-ico">&#128075;</div>
+    <div>
+      <h3>&#191;Terminaste? Llam&aacute; al profe.</h3>
+      <p>
+        Cuando tu programa funcione, llam&aacute; al profesor para hacer la revisi&oacute;n en pantalla.
+        Vas a tener que explicar c&oacute;mo funciona el acumulador del m&aacute;ximo y mostrar
+        que las dos listas en paralelo andan correctamente.
+      </p>
+    </div>
+  </div>
+
+  <p style="font-size:15px;font-weight:700;margin:20px 0 10px;">Antes de llamar, verific&aacute; que tu programa:</p>
+  <div class="card">
+    <div class="check-row"><input type="checkbox" id="ck1"><label for="ck1">Calcula el m&aacute;ximo <strong>sin usar</strong> <code>max()</code></label></div>
+    <div class="check-row"><input type="checkbox" id="ck2"><label for="ck2">Muestra el d&iacute;a correcto del m&aacute;ximo (pos_max + 1, no pos_max)</label></div>
+    <div class="check-row"><input type="checkbox" id="ck3"><label for="ck3">La Consigna 4 usa el promedio ya calculado, no lo recalcula</label></div>
+    <div class="check-row"><input type="checkbox" id="ck4"><label for="ck4">El for de dos listas usa el mismo &iacute;ndice <code>i</code> para las dos</label></div>
+    <div class="check-row"><input type="checkbox" id="ck5"><label for="ck5">El contador de Hora 3 est&aacute; <strong>antes</strong> del for, no adentro</label></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Algoritmos y Programaci&oacute;n &middot; 4&deg; 1&deg; &middot;
+  <b>Escuela Industrial N&deg;9 "15 de Noviembre" &middot; El Calafate</b><br>
+  <b>Prof. Pablo Limardo &middot; Departamento ACPI &middot; Ciclo 2026</b>
+</footer>
+
+<script>
+
+var SECS=['h1','h2','h3','aviso'];
+function ir(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+window.addEventListener('scroll',function(){
+  for(var j=SECS.length-1;j>=0;j--){
+    var el=document.getElementById(SECS[j]);
+    if(el&&el.getBoundingClientRect().top<=110){
+      document.querySelectorAll('.nb').forEach(function(b){
+        b.classList.toggle('on',b.getAttribute('data-sec')===SECS[j]);
+      });break;
+    }
+  }
+});
+
+function revelar(id){document.getElementById(id).classList.toggle('show');}
+
+// Blancos interactivos Hora 1
+var ANSWERS=['0','0','0','0','nivel','LIMITE','1','nivel','>','i','i','niveles'];
+var HINTS=['0 — el acumulador arranca en cero','0 — el contador arranca en cero',
+  '0 — el primer indice de la lista','0 — posicion inicial',
+  'nivel — la variable del for','LIMITE — la constante definida arriba',
+  '1 — suma uno al contador','nivel — la variable con el dato de esa vuelta',
+  '> — mayor estricto','i — el indice actual','i — el indice actual',
+  'niveles — la lista que recorremos'];
+
+function editBlank(el){
+  var idx=parseInt(el.id.replace('b',''));
+  var val=prompt(HINTS[idx]+'\n\nEscriba el valor:',el.textContent==='___'?'':el.textContent);
+  if(val===null) return;
+  el.textContent=val.trim()||'___';
+  el.classList.remove('correct','wrong','filled');
+  if(val.trim()) el.classList.add('filled');
+}
+
+function norm(s){return String(s).trim().toLowerCase().replace(/\s+/g,'');}
+
+function verificarH1(){
+  var errors=[];
+  for(var i=0;i<ANSWERS.length;i++){
+    var el=document.getElementById('b'+i);
+    var val=el.textContent;
+    if(val==='___'||val===''){
+      el.classList.add('wrong'); errors.push('Casilla '+(i+1)+': vac\u00eda');
+    } else if(norm(val)===norm(ANSWERS[i])){
+      el.classList.remove('wrong','filled'); el.classList.add('correct');
+    } else {
+      el.classList.add('wrong'); el.classList.remove('filled','correct');
+      errors.push('Casilla '+(i+1)+': esperaba \u2192 '+ANSWERS[i]);
+    }
+  }
+  var fb=document.getElementById('fb_h1');
+  fb.className='fb show '+(errors.length===0?'fb-ok':'fb-mal');
+  fb.textContent=errors.length===0
+    ? '\u2705 Todo correcto. El m\u00e1ximo usa > estricto, el acumulador arranca en 0 y enumerate() da (i, valor).'
+    : 'Hay '+errors.length+' error(es):\n'+errors.join('\n');
+}
+
+function toggleTheme(){
+  var dark=document.documentElement.getAttribute('data-theme')==='dark';
+  if(dark){
+    document.documentElement.removeAttribute('data-theme');
+    document.getElementById('themeBtn').textContent='\u263a Oscuro';
+    localStorage.setItem('tRepresas','light');
+  }else{
+    document.documentElement.setAttribute('data-theme','dark');
+    document.getElementById('themeBtn').textContent='\u2600\ufe0f Claro';
+    localStorage.setItem('tRepresas','dark');
+  }
+}
+if(localStorage.getItem('tRepresas')==='dark'){
+  document.documentElement.setAttribute('data-theme','dark');
+  document.getElementById('themeBtn').textContent='\u2600\ufe0f Claro';
+}
+
+</script>
+</body>
+</html>
